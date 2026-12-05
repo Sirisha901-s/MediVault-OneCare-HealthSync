@@ -64,8 +64,8 @@ The application makes family healthcare management easier, more organized, and a
 
 The following screenshots showcase the MediVault application's user interface and major functionalities.
 
-<img width="538" height="532" alt="Screenshot (71)" src="https://github.com/user-attachments/assets/3db8b257-0306-4ca0-b1f3-46429c9003ee" />
-<img width="571" height="529" alt="Screenshot (73)" src="https://github.com/user-attachments/assets/ae0db375-0c64-4ba6-b54c-2ac361c57107" />
+<img width="1331" height="632" alt="Screenshot (100)" src="https://github.com/user-attachments/assets/ccdf4278-fb4e-47f0-9942-c8674e109445" />
+<img width="1342" height="628" alt="Screenshot (102)" src="https://github.com/user-attachments/assets/1d0dad76-67f8-40d9-b930-7eff7a9e1aba" />
 <img width="846" height="555" alt="Screenshot (74)" src="https://github.com/user-attachments/assets/311c471e-48c0-412a-95ba-a2b7952bab39" />
 <img width="1331" height="624" alt="Screenshot (76)" src="https://github.com/user-attachments/assets/dd610b78-49a4-4e38-80b3-6a41c1cc2faf" />
 <img width="1325" height="608" alt="Screenshot (93)" src="https://github.com/user-attachments/assets/589aba1b-bfbe-44fc-9634-94842e3aa225" />
