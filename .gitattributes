@@ -1,2 +1,8 @@
-*.py linguist-detectable=true
+
+# Force Python files to be identified as Python
+*.py linguist-language=Python linguist-detectable=true
+
+# Exclude HTML templates from language statistics
 *.html linguist-detectable=false
+*.htm linguist-detectable=false
+
