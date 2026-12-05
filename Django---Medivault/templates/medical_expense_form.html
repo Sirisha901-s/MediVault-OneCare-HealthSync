@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if expense %}Edit{% else %}Add{% endif %} Medical Expense</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #08111f;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #111c2e;
+            border: 1px solid #26364d;
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            color: #b8c4d6;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #34445d;
+            background: #0c1728;
+            color: white;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button,
+        .back-btn {
+            padding: 11px 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background: #00d4aa;
+            color: #06111e;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #26364d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            {% if expense %}
+                ✏️ Edit Medical Expense
+            {% else %}
+                ➕ Add Medical Expense
+            {% endif %}
+        </h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Family Member</label>
+
+            <select name="family_member" required>
+
+                <option value="">Select Member</option>
+
+                {% for member in members %}
+
+                    <option value="{{ member.id }}"
+                        {% if expense and expense.family_member.id == member.id %}
+                            selected
+                        {% endif %}>
+
+                        {{ member.name }} -
+                        {{ member.get_relation_display }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label>Expense Date</label>
+
+            <input
+                type="date"
+                name="expense_date"
+                value="{{ expense.expense_date|date:'Y-m-d' }}"
+                required
+            >
+
+
+            <label>Expense Type</label>
+
+            <select name="expense_type" required>
+
+                <option value="Doctor Visit"
+                    {% if expense.expense_type == "Doctor Visit" %}selected{% endif %}>
+                    Doctor Visit
+                </option>
+
+                <option value="Medicine"
+                    {% if expense.expense_type == "Medicine" %}selected{% endif %}>
+                    Medicine
+                </option>
+
+                <option value="Lab Test"
+                    {% if expense.expense_type == "Lab Test" %}selected{% endif %}>
+                    Lab Test
+                </option>
+
+                <option value="Hospital"
+                    {% if expense.expense_type == "Hospital" %}selected{% endif %}>
+                    Hospital
+                </option>
+
+                <option value="Treatment"
+                    {% if expense.expense_type == "Treatment" %}selected{% endif %}>
+                    Treatment
+                </option>
+
+                <option value="Other"
+                    {% if expense.expense_type == "Other" %}selected{% endif %}>
+                    Other
+                </option>
+
+            </select>
+
+
+            <label>Hospital / Doctor / Pharmacy</label>
+
+            <input
+                type="text"
+                name="hospital_or_provider"
+                value="{{ expense.hospital_or_provider|default:'' }}"
+                placeholder="Example: Apollo Hospital"
+            >
+
+
+            <label>Amount (₹)</label>
+
+            <input
+                type="number"
+                name="amount"
+                step="0.01"
+                min="0"
+                value="{{ expense.amount|default:'' }}"
+                placeholder="Enter amount"
+                required
+            >
+
+
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                placeholder="Enter treatment or expense details"
+            >{{ expense.description|default:'' }}</textarea>
+
+
+            <div class="buttons">
+
+                <button type="submit">
+                    {% if expense %}
+                        Update Expense
+                    {% else %}
+                        Save Expense
+                    {% endif %}
+                </button>
+
+                <a href="{% url 'medical_expenses' %}" class="back-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#070d1b; --surface:#0d1729; --surface2:#142040; --surface3:#1a2d55;
+      --border:rgba(255,255,255,0.07); --accent:#00d4aa; --accent-dim:rgba(0,212,170,0.12);
+      --blue:#4f8ef7; --blue-dim:rgba(79,142,247,0.12);
+      --danger:#f87171; --warning:#fbbf24; --success:#34d399;
+      --text:#e2e8f0; --muted:#6b7a99; --radius:12px; --radius-lg:18px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%,rgba(0,212,170,0.07) 0%,transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%,rgba(79,142,247,0.06) 0%,transparent 60%);
+    }
+    h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif;}
+
+    /* NAV */
+    nav{background:rgba(13,23,41,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+      padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;}
+    .brand{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);
+      text-decoration:none;letter-spacing:-0.02em;}
+    .brand span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .family-badge{font-size:0.78rem;color:var(--muted);padding:4px 12px;
+      border:1px solid var(--border);border-radius:20px;background:var(--surface);}
+    .family-badge strong{color:var(--accent);}
+
+    /* BUTTONS */
+    .btn,.btn-sm{font-family:'DM Sans',sans-serif;font-weight:500;border-radius:8px;border:none;
+      cursor:pointer;transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+    .btn{padding:9px 18px;font-size:0.88rem;}
+    .btn-sm{padding:5px 12px;font-size:0.78rem;}
+    .btn:hover,.btn-sm:hover{transform:translateY(-1px);}
+    .btn-accent{background:var(--accent);color:#051020;}
+    .btn-accent:hover{background:#00efc0;box-shadow:0 4px 14px rgba(0,212,170,0.35);}
+    .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--surface3);}
+    .btn-danger{background:rgba(248,113,113,0.12);color:var(--danger);border:1px solid rgba(248,113,113,0.25);}
+    .btn-danger:hover{background:rgba(248,113,113,0.22);}
+    .btn-success{background:rgba(52,211,153,0.12);color:var(--success);border:1px solid rgba(52,211,153,0.25);}
+    .btn-success:hover{background:rgba(52,211,153,0.22);}
+    .btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+    .btn-outline:hover{background:var(--surface2);}
+
+    /* LAYOUT */
+    .page{max-width:1200px;margin:0 auto;padding:28px 20px;}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    @media(max-width:900px){.grid-4{grid-template-columns:1fr 1fr;}.grid-2{grid-template-columns:1fr;}}
+    @media(max-width:480px){.grid-4{grid-template-columns:1fr 1fr;}}
+
+    /* STAT CARDS */
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+      padding:22px 18px;text-align:center;transition:transform 0.18s,border-color 0.2s;
+      position:relative;overflow:hidden;}
+    .stat-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.15);}
+    .stat-icon{font-size:1.5rem;margin-bottom:10px;}
+    .stat-num{font-family:'Outfit',sans-serif;font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:5px;}
+    .stat-lbl{font-size:0.8rem;color:var(--muted);}
+    .stat-card.c-blue .stat-num{color:var(--blue);}
+    .stat-card.c-accent .stat-num{color:var(--accent);}
+    .stat-card.c-warn .stat-num{color:var(--warning);}
+    .stat-card.c-danger .stat-num{color:var(--danger);}
+
+    /* CARDS */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px;}
+    .card-header{padding:16px 20px;border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.02);}
+    .card-header strong{font-family:'Outfit',sans-serif;font-size:0.95rem;font-weight:600;}
+    .card-body{padding:20px;}
+
+    /* OVERDUE ALERT */
+    .overdue-alert{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);
+      border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:20px;}
+    .overdue-alert .title{color:var(--danger);font-weight:600;font-size:0.9rem;margin-bottom:12px;}
+    .overdue-row{display:flex;align-items:center;justify-content:space-between;
+      padding:8px 0;border-bottom:1px solid rgba(248,113,113,0.12);}
+    .overdue-row:last-child{border-bottom:none;padding-bottom:0;}
+    .overdue-name{font-size:0.87rem;}
+    .overdue-name small{color:var(--muted);}
+
+    /* REMINDER ROWS */
+    .reminder-row{display:flex;align-items:center;justify-content:space-between;
+      padding:12px 0;border-bottom:1px solid var(--border);}
+    .reminder-row:last-child{border-bottom:none;}
+    .reminder-title{font-size:0.88rem;font-weight:500;}
+    .reminder-sub{font-size:0.77rem;color:var(--muted);margin-top:2px;}
+    .reminder-right{text-align:right;}
+
+    /* VISIT ROWS */
+    .visit-row{display:flex;align-items:center;justify-content:space-between;
+      padding:12px 0;border-bottom:1px solid var(--border);}
+    .visit-row:last-child{border-bottom:none;}
+
+    /* MEMBER LIST */
+    .member-item{display:flex;align-items:center;justify-content:space-between;
+      padding:13px 16px;border-bottom:1px solid var(--border);
+      text-decoration:none;color:var(--text);transition:background 0.15s;}
+    .member-item:hover{background:rgba(255,255,255,0.025);}
+    .member-item:last-child{border-bottom:none;}
+    .member-name{font-weight:500;font-size:0.9rem;}
+    .arrow{color:var(--muted);font-size:0.85rem;}
+
+    /* BADGES */
+    .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:0.71rem;font-weight:600;}
+    .b-blue{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(79,142,247,0.2);}
+    .b-danger{background:rgba(248,113,113,0.1);color:var(--danger);border:1px solid rgba(248,113,113,0.2);}
+    .b-warn{background:rgba(251,191,36,0.1);color:var(--warning);border:1px solid rgba(251,191,36,0.2);}
+    .b-accent{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,212,170,0.2);}
+    .b-muted{background:rgba(107,122,153,0.12);color:var(--muted);border:1px solid rgba(107,122,153,0.2);}
+
+    .empty{padding:24px;text-align:center;color:var(--muted);font-size:0.85rem;}
+    .section-mb{margin-bottom:20px;}
+    .page-title{font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;}
+    .page-sub{font-size:0.83rem;color:var(--muted);margin-top:3px;margin-bottom:22px;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+    .fu{animation:fadeUp 0.32s ease both;}
+    .fu-2{animation:fadeUp 0.32s 0.06s ease both;}
+    .fu-3{animation:fadeUp 0.32s 0.12s ease both;}
+    .fu-4{animation:fadeUp 0.32s 0.18s ease both;}
+    .fu-5{animation:fadeUp 0.32s 0.24s ease both;}
+    .mt-3{margin-top:20px;}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="{% url 'dashboard' %}" class="brand">🏥 Medi<span>Vault</span></a>
+  <div class="nav-right">
+    <div class="family-badge">{{ family.family_name }} &nbsp;|&nbsp; <strong>{{ family.family_id }}</strong></div>
+    <a href="{% url 'family_list' %}" class="btn btn-ghost btn-sm">Family</a>
+    <a href="{% url 'medical_expenses' %}" class="btn btn-ghost btn-sm">
+    💰 Expenses
+</a>
+    <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="page-title fu">Dashboard</div>
+  <div class="page-sub fu-2">Your family's health at a glance</div>
+
+  <!-- STATS -->
+  <div class="grid-4 section-mb fu-2">
+    <div class="stat-card c-blue">
+      <div class="stat-icon">👨‍👩‍👧</div>
+      <div class="stat-num">{{ members.count }}</div>
+      <div class="stat-lbl">Family Members</div>
+    </div>
+    <div class="stat-card c-accent">
+      <div class="stat-icon">💊</div>
+      <div class="stat-num">{{ active_medicines }}</div>
+      <div class="stat-lbl">Active Medicines</div>
+    </div>
+    <div class="stat-card c-warn">
+      <div class="stat-icon">🔔</div>
+      <div class="stat-num">{{ upcoming.count }}</div>
+      <div class="stat-lbl">Upcoming Reminders</div>
+    </div>
+    <div class="stat-card c-danger">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-num">{{ overdue.count }}</div>
+      <div class="stat-lbl">Overdue</div>
+    </div>
+  </div>
+
+  <!-- OVERDUE ALERT -->
+  {% if overdue %}
+  <div class="overdue-alert fu-3">
+    <div class="title">⚠️ Overdue Reminders — action needed</div>
+    {% for r in overdue %}
+    <div class="overdue-row">
+      <div class="overdue-name">
+        {{ r.title }}<br>
+        <small>{{ r.family_member.name }}</small>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge b-danger">{{ r.reminder_date }}</span>
+        <a href="{% url 'mark_done' r.id %}" class="btn btn-success btn-sm">✓ Done</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- REMINDERS + VISITS -->
+  <div class="grid-2 fu-3">
+    <div class="card">
+      <div class="card-header">
+        <strong>🔔 Upcoming Reminders</strong>
+      </div>
+      <div class="card-body" style="padding: 4px 20px 16px;">
+        {% if upcoming %}
+        {% for r in upcoming %}
+        <div class="reminder-row">
+          <div>
+            <div class="reminder-title">{{ r.title }}</div>
+            <div class="reminder-sub">{{ r.family_member.name }}</div>
+          </div>
+          <div class="reminder-right">
+            <span class="badge b-warn" style="margin-bottom:6px;">{{ r.reminder_date }}</span><br>
+            <a href="{% url 'mark_done' r.id %}" style="font-size:0.77rem;color:var(--success);text-decoration:none;">✓ Done</a>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="empty">No upcoming reminders 🎉</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <strong>🏥 Recent Doctor Visits</strong>
+      </div>
+      <div class="card-body" style="padding:4px 20px 16px;">
+        {% if recent_visits %}
+        {% for v in recent_visits %}
+        <div class="visit-row">
+          <div>
+            <div style="font-weight:500;font-size:0.88rem;">Dr. {{ v.doctor_name }}</div>
+            <div style="font-size:0.77rem;color:var(--muted);">{{ v.family_member.name }}{% if v.diagnosis %} — {{ v.diagnosis|truncatechars:30 }}{% endif %}</div>
+          </div>
+          <span class="badge b-muted">{{ v.visit_date }}</span>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="empty">No visits recorded yet</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- FAMILY MEMBERS -->
+  <div class="card fu-4">
+    <div class="card-header">
+      <strong>👨‍👩‍👧 Family Members</strong>
+      <a href="{% url 'add_member' %}" class="btn btn-accent btn-sm">+ Add Member</a>
+    </div>
+    {% if members %}
+    {% for m in members %}
+    <a href="{% url 'member_profile' m.id %}" class="member-item">
+      <div>
+        <span class="member-name">{{ m.name }}</span>
+        <span class="badge b-muted" style="margin-left:8px;">{{ m.get_relation_display }}</span>
+        {% if m.blood_group != "Unknown" %}<span class="badge b-danger" style="margin-left:4px;">{{ m.blood_group }}</span>{% endif %}
+      </div>
+      <span class="arrow">View Profile →</span>
+    </a>
+    {% endfor %}
+    {% else %}
+    <p class="empty">No family members added yet. <a href="{% url 'add_member' %}" style="color:var(--accent);text-decoration:none;">Add one now</a></p>
+    {% endif %}
+  </div>
+
+</div>
+</body>
+</html>

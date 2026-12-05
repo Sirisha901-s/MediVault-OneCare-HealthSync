@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — Create Account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d1b; --surface: #0d1729; --surface2: #142040;
+      --border: rgba(255,255,255,0.07); --accent: #00d4aa;
+      --danger: #f87171; --text: #e2e8f0; --muted: #6b7a99;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'DM Sans', sans-serif; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 30px 20px;
+      background-image:
+        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(0,212,170,0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 85% 100%, rgba(79,142,247,0.07) 0%, transparent 60%);
+    }
+    .auth-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 42px 40px;
+      width: 100%; max-width: 440px;
+      position: relative; overflow: hidden;
+      animation: fadeUp 0.4s ease;
+    }
+    .auth-card::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(0,212,170,0.07), transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .logo { font-family:'Outfit',sans-serif; font-size:1.7rem; font-weight:800; letter-spacing:-0.04em; margin-bottom:4px; }
+    .logo span { color: var(--accent); }
+    .tagline { font-size:0.84rem; color:var(--muted); margin-bottom:30px; }
+    h5 { font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:600; margin-bottom:4px; }
+    .subtitle { font-size:0.82rem; color:var(--muted); margin-bottom:22px; }
+    .alert-err {
+      background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.3);
+      color:var(--danger); border-radius:8px; padding:10px 14px;
+      font-size:0.85rem; margin-bottom:18px;
+    }
+    .form-group { margin-bottom:16px; }
+    label { display:block; font-size:0.81rem; font-weight:500; color:var(--muted); margin-bottom:6px; }
+    input[type="text"], input[type="password"] {
+      width:100%; background:var(--surface2); border:1px solid var(--border);
+      border-radius:9px; padding:11px 14px; color:var(--text);
+      font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,212,170,0.12); }
+    input::placeholder { color:var(--muted); }
+    .btn-submit {
+      width:100%; background:var(--accent); color:#051020; border:none;
+      border-radius:9px; padding:12px; font-family:'DM Sans',sans-serif;
+      font-size:0.92rem; font-weight:600; cursor:pointer; margin-top:6px;
+      transition:all 0.18s; letter-spacing:0.01em;
+    }
+    .btn-submit:hover { background:#00efc0; box-shadow:0 5px 18px rgba(0,212,170,0.35); transform:translateY(-1px); }
+    .divider { display:flex; align-items:center; gap:12px; margin:22px 0; color:var(--muted); font-size:0.78rem; }
+    .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
+    .footer-link { text-align:center; font-size:0.83rem; color:var(--muted); }
+    .footer-link a { color:var(--accent); text-decoration:none; }
+    .footer-link a:hover { text-decoration:underline; }
+    .info-text { font-size:0.78rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="logo">🏥 Medi<span>Vault</span></div>
+    <p class="tagline">Family health records, organized in one place.</p>
+
+    <h5>Create your family account</h5>
+    <p class="subtitle">A unique Family ID will be auto-generated for you.</p>
+
+    {% if error %}
+    <div class="alert-err">{{ error }}</div>
+    {% endif %}
+
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Family Name</label>
+        <input type="text" name="family_name" placeholder="e.g. The Sharma Family" required>
+      </div>
+      <div class="form-group">
+        <label>Set Password</label>
+        <input type="password" name="password" placeholder="Choose a strong password" required>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="Re-enter your password" required>
+      </div>
+      <button type="submit" class="btn-submit">Create Account →</button>
+    </form>
+
+    <div class="divider">or</div>
+    <div class="footer-link">
+      Already have an account? <a href="{% url 'login' %}">Sign in here</a>
+    </div>
+  </div>
+</body>
+</html>

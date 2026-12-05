@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — Family Members</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070d1b;--surface:#0d1729;--surface2:#142040;--surface3:#1a2d55;
+      --border:rgba(255,255,255,0.07);--accent:#00d4aa;--blue:#4f8ef7;
+      --danger:#f87171;--warning:#fbbf24;--text:#e2e8f0;--muted:#6b7a99;--radius-lg:18px;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
+      background-image:radial-gradient(ellipse 80% 50% at 20% -10%,rgba(0,212,170,0.07) 0%,transparent 60%);}
+    h1,h2,h3,h4,h5{font-family:'Outfit',sans-serif;}
+    nav{background:rgba(13,23,41,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+      padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;}
+    .brand{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+    .brand span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .btn,.btn-sm{font-family:'DM Sans',sans-serif;font-weight:500;border-radius:8px;border:none;cursor:pointer;
+      transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+    .btn{padding:8px 16px;font-size:0.87rem;}.btn-sm{padding:5px 12px;font-size:0.78rem;}
+    .btn:hover,.btn-sm:hover{transform:translateY(-1px);}
+    .btn-accent{background:var(--accent);color:#051020;}
+    .btn-accent:hover{background:#00efc0;box-shadow:0 4px 14px rgba(0,212,170,0.35);}
+    .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--surface3);}
+    .btn-blue{background:var(--blue);color:#fff;}
+    .btn-blue:hover{background:#6fa3ff;box-shadow:0 4px 14px rgba(79,142,247,0.3);}
+    .btn-danger{background:rgba(248,113,113,0.12);color:var(--danger);border:1px solid rgba(248,113,113,0.25);}
+    .btn-danger:hover{background:rgba(248,113,113,0.22);}
+    .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-secondary:hover{background:var(--surface3);}
+    .page{max-width:900px;margin:0 auto;padding:28px 20px;}
+    .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+    .page-title{font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+    .member-item{display:flex;align-items:center;justify-content:space-between;
+      padding:16px 20px;border-bottom:1px solid var(--border);transition:background 0.15s;}
+    .member-item:last-child{border-bottom:none;}
+    .member-item:hover{background:rgba(255,255,255,0.02);}
+    .member-name{font-weight:600;font-size:0.92rem;margin-bottom:4px;}
+    .member-cond{font-size:0.78rem;color:var(--muted);margin-top:3px;}
+    .member-actions{display:flex;gap:6px;flex-shrink:0;}
+    .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:0.71rem;font-weight:600;}
+    .b-danger{background:rgba(248,113,113,0.1);color:var(--danger);border:1px solid rgba(248,113,113,0.2);}
+    .b-muted{background:rgba(107,122,153,0.12);color:var(--muted);border:1px solid rgba(107,122,153,0.18);}
+    .empty{padding:40px;text-align:center;color:var(--muted);font-size:0.88rem;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+    .fu{animation:fadeUp 0.32s ease both;}
+    .fu-2{animation:fadeUp 0.32s 0.06s ease both;}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="{% url 'dashboard' %}" class="brand">🏥 Medi<span>Vault</span></a>
+  <div class="nav-right">
+    <a href="{% url 'dashboard' %}" class="btn btn-ghost btn-sm">← Dashboard</a>
+    <a href="{% url 'logout' %}" class="btn btn-danger btn-sm">Logout</a>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="top-row fu">
+    <h4 class="page-title">Family Members</h4>
+    <a href="{% url 'add_member' %}" class="btn btn-accent">+ Add Member</a>
+  </div>
+
+  <div class="card fu-2">
+    {% if members %}
+    {% for m in members %}
+    <div class="member-item">
+      <div>
+        <div class="member-name">
+          {{ m.name }}
+          <span class="badge b-muted" style="margin-left:6px;">{{ m.get_relation_display }}</span>
+          {% if m.blood_group != "Unknown" %}<span class="badge b-danger" style="margin-left:4px;">{{ m.blood_group }}</span>{% endif %}
+        </div>
+        {% if m.chronic_conditions %}<div class="member-cond">{{ m.chronic_conditions }}</div>{% endif %}
+      </div>
+      <div class="member-actions">
+        <a href="{% url 'member_profile' m.id %}" class="btn-sm btn btn-blue">Profile</a>
+        <a href="{% url 'edit_member' m.id %}" class="btn-sm btn btn-secondary">Edit</a>
+        <a href="{% url 'delete_member' m.id %}" class="btn-sm btn btn-danger">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p class="empty">No family members added yet.</p>
+    {% endif %}
+  </div>
+</div>
+</body>
+</html>

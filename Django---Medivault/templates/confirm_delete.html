@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — Confirm Delete</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070d1b;--surface:#0d1729;--surface2:#142040;--surface3:#1a2d55;
+      --border:rgba(255,255,255,0.07);--accent:#00d4aa;--danger:#f87171;--success:#34d399;
+      --text:#e2e8f0;--muted:#6b7a99;--radius-lg:18px;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
+      display:flex;flex-direction:column;
+      background-image:radial-gradient(ellipse 80% 50% at 20% -10%,rgba(248,113,113,0.05) 0%,transparent 60%);}
+    h1,h2,h3,h4,h5{font-family:'Outfit',sans-serif;}
+    nav{background:rgba(13,23,41,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+      padding:0 28px;height:62px;display:flex;align-items:center;}
+    .brand{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+    .brand span{color:var(--accent);}
+    .content{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;}
+    .card{background:var(--surface);border:1px solid rgba(248,113,113,0.2);border-radius:var(--radius-lg);
+      padding:40px 36px;width:100%;max-width:440px;text-align:center;
+      animation:fadeUp 0.35s ease;position:relative;overflow:hidden;}
+    .card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;
+      background:radial-gradient(circle,rgba(248,113,113,0.06),transparent 70%);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    .icon{font-size:3rem;margin-bottom:16px;display:block;}
+    h4{font-size:1.3rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.02em;}
+    .item-name{font-size:0.95rem;color:var(--text);margin-bottom:24px;
+      padding:10px 16px;background:rgba(248,113,113,0.07);border:1px solid rgba(248,113,113,0.15);
+      border-radius:8px;display:inline-block;}
+    .warn-text{font-size:0.84rem;color:var(--muted);margin-bottom:24px;}
+    .btn-row{display:flex;gap:10px;justify-content:center;}
+    .btn{font-family:'DM Sans',sans-serif;font-weight:500;border-radius:8px;border:none;cursor:pointer;
+      transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+      padding:10px 22px;font-size:0.9rem;}
+    .btn:hover{transform:translateY(-1px);}
+    .btn-danger-solid{background:var(--danger);color:#fff;}
+    .btn-danger-solid:hover{background:#f95a5a;box-shadow:0 4px 14px rgba(248,113,113,0.4);}
+    .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--surface3);}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="{% url 'dashboard' %}" class="brand">🏥 Medi<span>Vault</span></a>
+</nav>
+<div class="content">
+  <div class="card">
+    <span class="icon">🗑️</span>
+    <h4>Delete {{ type|title }}?</h4>
+    <div class="item-name">{{ item }}</div>
+    <p class="warn-text">This action cannot be undone. This record will be permanently removed.</p>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="btn-row">
+        <button type="submit" class="btn btn-danger-solid">Yes, Delete</button>
+        <a href="javascript:history.back()" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

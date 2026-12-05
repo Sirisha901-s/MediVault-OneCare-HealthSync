@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — {{ member.name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070d1b;--surface:#0d1729;--surface2:#142040;--surface3:#1a2d55;
+      --border:rgba(255,255,255,0.07);--accent:#00d4aa;--accent-dim:rgba(0,212,170,0.1);
+      --blue:#4f8ef7;--danger:#f87171;--warning:#fbbf24;--success:#34d399;
+      --text:#e2e8f0;--muted:#6b7a99;--radius-lg:18px;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
+      background-image:radial-gradient(ellipse 80% 50% at 20% -10%,rgba(0,212,170,0.07) 0%,transparent 60%);}
+    h1,h2,h3,h4,h5{font-family:'Outfit',sans-serif;}
+    nav{background:rgba(13,23,41,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+      padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;}
+    .brand{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+    .brand span{color:var(--accent);}
+    .btn,.btn-sm{font-family:'DM Sans',sans-serif;font-weight:500;border-radius:8px;border:none;cursor:pointer;
+      transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+    .btn{padding:8px 16px;font-size:0.87rem;}.btn-sm{padding:4px 10px;font-size:0.76rem;}
+    .btn:hover,.btn-sm:hover{transform:translateY(-1px);}
+    .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--surface3);}
+    .btn-accent{background:var(--accent);color:#051020;}
+    .btn-accent:hover{background:#00efc0;box-shadow:0 4px 14px rgba(0,212,170,0.35);}
+    .btn-blue{background:rgba(79,142,247,0.12);color:var(--blue);border:1px solid rgba(79,142,247,0.25);}
+    .btn-blue:hover{background:rgba(79,142,247,0.22);}
+    .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-secondary:hover{background:var(--surface3);}
+    .btn-danger{background:rgba(248,113,113,0.1);color:var(--danger);border:1px solid rgba(248,113,113,0.25);}
+    .btn-danger:hover{background:rgba(248,113,113,0.2);}
+    .btn-warn{background:rgba(251,191,36,0.1);color:var(--warning);border:1px solid rgba(251,191,36,0.25);}
+    .btn-warn:hover{background:rgba(251,191,36,0.2);}
+    .btn-success{background:rgba(52,211,153,0.1);color:var(--success);border:1px solid rgba(52,211,153,0.25);}
+    .btn-success:hover{background:rgba(52,211,153,0.2);}
+    .btn-outline-blue{background:transparent;color:var(--blue);border:1px solid rgba(79,142,247,0.35);}
+    .btn-outline-blue:hover{background:rgba(79,142,247,0.08);}
+
+    .page{max-width:1100px;margin:0 auto;padding:28px 20px;}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--surface2) 0%,var(--surface) 100%);
+      border:1px solid var(--border);border-radius:var(--radius-lg);padding:26px 28px;
+      margin-bottom:24px;position:relative;overflow:hidden;}
+    /* .hero::after{content:'';position:absolute;right:-50px;top:-50px;width:220px;height:220px;
+      background:radial-gradient(circle,rgba(0,212,170,0.07) 0%,transparent 70%);} */
+      .hero::after{
+  content:'';
+  position:absolute;
+  right:-50px;
+  top:-50px;
+  width:220px;
+  height:220px;
+  background:radial-gradient(circle,rgba(0,212,170,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+    .hero-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+    .hero-name{font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;}
+    .hero-info{font-size:0.83rem;color:var(--warning);}
+    .hero-info span{color:var(--text);}
+
+    /* CARD SECTIONS */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:22px;}
+    .card-header{padding:14px 20px;border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.02);}
+    .card-header strong{font-family:'Outfit',sans-serif;font-size:0.92rem;font-weight:600;}
+
+    /* TABLES */
+    table{width:100%;border-collapse:collapse;}
+    thead tr{border-bottom:1px solid var(--border);}
+    thead th{padding:10px 16px;font-size:0.73rem;font-weight:600;text-transform:uppercase;
+      letter-spacing:0.07em;color:var(--muted);background:rgba(255,255,255,0.02);white-space:nowrap;}
+    tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s;}
+    tbody tr:hover{background:rgba(255,255,255,0.025);}
+    tbody tr:last-child{border-bottom:none;}
+    tbody td{padding:12px 16px;font-size:0.85rem;vertical-align:middle;}
+    td .doc-name{font-weight:500;}
+    td .doc-sub{font-size:0.76rem;color:var(--muted);margin-top:2px;}
+    td .actions{display:flex;gap:5px;}
+
+    /* REMINDER LIST */
+    .rem-item{display:flex;align-items:center;justify-content:space-between;
+      padding:13px 20px;border-bottom:1px solid var(--border);transition:background 0.15s;}
+    .rem-item:hover{background:rgba(255,255,255,0.02);}
+    .rem-item:last-child{border-bottom:none;}
+    .rem-title{font-size:0.88rem;font-weight:500;}
+    .rem-note{font-size:0.77rem;color:var(--muted);margin-top:2px;}
+    .rem-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+
+    /* BADGES */
+    .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:0.71rem;font-weight:600;}
+    .b-accent{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,212,170,0.2);}
+    .b-blue{background:rgba(79,142,247,0.1);color:var(--blue);border:1px solid rgba(79,142,247,0.2);}
+    .b-danger{background:rgba(248,113,113,0.1);color:var(--danger);border:1px solid rgba(248,113,113,0.2);}
+    .b-warn{background:rgba(251,191,36,0.1);color:var(--warning);border:1px solid rgba(251,191,36,0.2);}
+    .b-success{background:rgba(52,211,153,0.1);color:var(--success);border:1px solid rgba(52,211,153,0.2);}
+    .b-muted{background:rgba(107,122,153,0.1);color:var(--muted);border:1px solid rgba(107,122,153,0.18);}
+
+    .empty{padding:28px;text-align:center;color:var(--muted);font-size:0.85rem;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+    .fu{animation:fadeUp 0.32s ease both;} .fu-2{animation:fadeUp 0.32s 0.06s ease both;}
+    .fu-3{animation:fadeUp 0.32s 0.12s ease both;} .fu-4{animation:fadeUp 0.32s 0.18s ease both;}
+    @media(max-width:768px){thead th:nth-child(n+4),tbody td:nth-child(n+4){display:none;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="{% url 'dashboard' %}" class="brand">🏥 Medi<span>Vault</span></a>
+  <a href="{% url 'family_list' %}" class="btn btn-ghost btn-sm">← Family Members</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero fu">
+    <div class="hero-top">
+      <div>
+        <div class="hero-name">{{ member.name }}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge b-blue">{{ member.get_relation_display }}</span>
+          {% if member.blood_group != "Unknown" %}<span class="badge b-danger">{{ member.blood_group }}</span>{% endif %}
+          {% if member.date_of_birth %}<span class="badge b-muted">DOB: {{ member.date_of_birth }}</span>{% endif %}
+        </div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+
+    <a href="{% url 'emergency_health_card' member.id %}"
+       class="btn btn-danger btn-sm">
+        🚨 Emergency Card
+    </a>
+
+    <a href="{% url 'edit_member' member.id %}"
+       class="btn btn-ghost btn-sm">
+        Edit Profile
+    </a>
+
+</div>
+      <!-- <a href="{% url 'edit_member' member.id %}" class="btn btn-ghost btn-sm">Edit Profile</a> -->
+    </div>
+    {% if member.allergies or member.chronic_conditions %}
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      {% if member.allergies %}
+      <p style="font-size:0.83rem;"><span class="hero-info">Allergies: </span><span>{{ member.allergies }}</span></p>
+      {% endif %}
+      {% if member.chronic_conditions %}
+      <p style="font-size:0.83rem;"><span class="hero-info">Conditions: </span><span>{{ member.chronic_conditions }}</span></p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- DOCTOR VISITS -->
+  <div class="card fu-2">
+    <div class="card-header">
+      <strong>🏥 Doctor Visits</strong>
+      <a href="{% url 'add_visit' member.id %}" class="btn btn-accent btn-sm">+ Log Visit</a>
+    </div>
+    {% if visits %}
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>Date</th><th>Doctor</th><th>Hospital</th>
+        <th>Diagnosis</th><th>Follow-up</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+      {% for v in visits %}
+      <tr>
+        <td><span class="badge b-muted">{{ v.visit_date }}</span></td>
+        <td><div class="doc-name">Dr. {{ v.doctor_name }}</div><div class="doc-sub">{{ v.specialization }}</div></td>
+        <td>{{ v.hospital|default:"—" }}</td>
+        <td>{{ v.diagnosis|default:"—"|truncatechars:38 }}</td>
+        <td>{% if v.follow_up_date %}<span class="badge b-warn">{{ v.follow_up_date }}</span>{% else %}—{% endif %}</td>
+        <td><div class="actions">
+          <a href="{% url 'edit_visit' v.id %}" class="btn btn-secondary btn-sm">Edit</a>
+          <a href="{% url 'delete_visit' v.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="empty">No visits recorded yet.</p>{% endif %}
+  </div>
+
+  <!-- PRESCRIPTIONS -->
+  <div class="card fu-3">
+    <div class="card-header">
+      <strong>💊 Prescriptions</strong>
+      <a href="{% url 'add_prescription' member.id %}" class="btn btn-success btn-sm">+ Add Medicine</a>
+    </div>
+    {% if prescriptions %}
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Timing</th><th>Purpose</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+      {% for p in prescriptions %}
+      <tr>
+        <td><span class="doc-name">{{ p.medicine_name }}</span></td>
+        <td>{{ p.dosage }}</td>
+        <td><span class="badge b-accent">{{ p.frequency }}</span></td>
+        <td>{{ p.timing|default:"—" }}</td>
+        <td>{{ p.purpose|default:"—" }}</td>
+        <td><div class="actions">
+          <a href="{% url 'edit_prescription' p.id %}" class="btn btn-secondary btn-sm">Edit</a>
+          <a href="{% url 'delete_prescription' p.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="empty">No prescriptions recorded.</p>{% endif %}
+  </div>
+
+  <!-- TEST REPORTS -->
+  <div class="card fu-3">
+    <div class="card-header">
+      <strong>🧪 Test Reports</strong>
+      <a href="{% url 'add_report' member.id %}" class="btn btn-warn btn-sm">+ Upload Report</a>
+    </div>
+    {% if reports %}
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>Test Name</th><th>Type</th><th>Date</th><th>Lab</th><th>Result</th><th>File</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+      {% for r in reports %}
+      <tr>
+        <td><span class="doc-name">{{ r.test_name }}</span></td>
+        <td>{{ r.report_type }}</td>
+        <td><span class="badge b-muted">{{ r.test_date }}</span></td>
+        <td>{{ r.lab_name|default:"—" }}</td>
+        <td>{% if r.is_normal %}<span class="badge b-success">Normal</span>{% else %}<span class="badge b-danger">Abnormal</span>{% endif %}</td>
+        <td>{% if r.report_file %}<a href="{{ r.report_file.url }}" target="_blank" class="btn btn-outline-blue btn-sm">View</a>{% else %}—{% endif %}</td>
+        <td><div class="actions">
+          <a href="{% url 'edit_report' r.id %}" class="btn btn-secondary btn-sm">Edit</a>
+          <a href="{% url 'delete_report' r.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="empty">No reports uploaded yet.</p>{% endif %}
+  </div>
+
+  <!-- HOSPITAL BILLS -->
+  <div class="card fu-4">
+    <div class="card-header">
+      <strong>🧾 Hospital Bills</strong>
+      <a href="{% url 'add_bill' member.id %}" class="btn btn-danger btn-sm">+ Add Bill</a>
+    </div>
+    {% if bills %}
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>Hospital</th><th>Date</th><th>Amount</th><th>Insurance</th><th>Description</th><th>File</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+      {% for b in bills %}
+      <tr>
+        <td><span class="doc-name">{{ b.hospital_name }}</span></td>
+        <td><span class="badge b-muted">{{ b.bill_date }}</span></td>
+        <td style="color:var(--danger);font-weight:600;">₹{{ b.amount }}</td>
+        <td>{% if b.insurance_claimed %}<span style="color:var(--success);">₹{{ b.insurance_amount }}</span>{% else %}—{% endif %}</td>
+        <td>{{ b.description|default:"—" }}</td>
+        <td>{% if b.bill_file %}<a href="{{ b.bill_file.url }}" target="_blank" class="btn btn-outline-blue btn-sm">View</a>{% else %}—{% endif %}</td>
+        <td><div class="actions">
+          <a href="{% url 'edit_bill' b.id %}" class="btn btn-secondary btn-sm">Edit</a>
+          <a href="{% url 'delete_bill' b.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="empty">No bills recorded.</p>{% endif %}
+  </div>
+
+  <!-- REMINDERS -->
+  <div class="card fu-4">
+    <div class="card-header">
+      <strong>🔔 Reminders</strong>
+      <a href="{% url 'add_reminder' member.id %}" class="btn btn-warn btn-sm">+ Add Reminder</a>
+    </div>
+    {% if reminders %}
+    {% for r in reminders %}
+    <div class="rem-item">
+      <div>
+        <div class="rem-title">{{ r.title }} <span class="badge b-muted" style="margin-left:6px;">{{ r.reminder_type }}</span></div>
+        {% if r.notes %}<div class="rem-note">{{ r.notes }}</div>{% endif %}
+      </div>
+      <div class="rem-actions">
+        <span class="badge b-warn">{{ r.reminder_date }}</span>
+        <a href="{% url 'mark_done' r.id %}" class="btn btn-success btn-sm">✓ Done</a>
+        <a href="{% url 'edit_reminder' r.id %}" class="btn btn-secondary btn-sm">Edit</a>
+        <a href="{% url 'delete_reminder' r.id %}" class="btn btn-danger btn-sm">Delete</a>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}<p class="empty">No reminders set.</p>{% endif %}
+  </div>
+
+</div>
+</body>
+</html>

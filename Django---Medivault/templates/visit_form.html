@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediVault — {% if visit %}Edit{% else %}Log{% endif %} Visit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#070d1b;--surface:#0d1729;--surface2:#142040;--surface3:#1a2d55;
+      --border:rgba(255,255,255,0.07);--accent:#00d4aa;--text:#e2e8f0;--muted:#6b7a99;--warning:#fbbf24;--radius-lg:18px;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;
+      background-image:radial-gradient(ellipse 80% 50% at 20% -10%,rgba(0,212,170,0.07) 0%,transparent 60%);}
+    h1,h2,h3,h4,h5{font-family:'Outfit',sans-serif;}
+    nav{background:rgba(13,23,41,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
+      padding:0 28px;height:62px;display:flex;align-items:center;justify-content:space-between;
+      position:sticky;top:0;z-index:100;}
+    .brand{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+    .brand span{color:var(--accent);}
+    .btn,.btn-sm{font-family:'DM Sans',sans-serif;font-weight:500;border-radius:8px;border:none;cursor:pointer;
+      transition:all 0.18s;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+    .btn{padding:9px 20px;font-size:0.9rem;}.btn-sm{padding:5px 14px;font-size:0.8rem;}
+    .btn:hover,.btn-sm:hover{transform:translateY(-1px);}
+    .btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--surface3);}
+    .btn-accent{background:var(--accent);color:#051020;}
+    .btn-accent:hover{background:#00efc0;box-shadow:0 4px 14px rgba(0,212,170,0.35);}
+    .btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+    .btn-secondary:hover{background:var(--surface3);}
+    .page{max-width:680px;margin:0 auto;padding:36px 20px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 36px;animation:fadeUp 0.35s ease;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    .card-title{font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:4px;}
+    .card-subtitle{font-size:0.82rem;color:var(--muted);margin-bottom:24px;}
+    .card-subtitle strong{color:var(--text);}
+    .form-group{margin-bottom:18px;}
+    label{display:block;font-size:0.8rem;font-weight:500;color:var(--muted);margin-bottom:6px;letter-spacing:0.02em;}
+    label small{color:var(--warning);font-weight:400;}
+    input[type="text"],input[type="date"],select,textarea{
+      width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;
+      padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.88rem;
+      outline:none;transition:border-color 0.18s,box-shadow 0.18s;appearance:none;}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,0.12);}
+    input::placeholder{color:var(--muted);}
+    select{cursor:pointer;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7a99' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:36px;}
+    select option{background:var(--surface2);}
+    textarea{resize:vertical;min-height:80px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .btn-row{display:flex;gap:10px;margin-top:6px;}
+    @media(max-width:520px){.form-row{grid-template-columns:1fr;}.card{padding:24px 20px;}}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="{% url 'dashboard' %}" class="brand">🏥 Medi<span>Vault</span></a>
+  <a href="{% url 'member_profile' member.id %}" class="btn btn-ghost btn-sm">← Back</a>
+</nav>
+<div class="page">
+  <div class="card">
+    <h5 class="card-title">{% if visit %}Edit{% else %}Log{% endif %} Doctor Visit</h5>
+    <p class="card-subtitle">For: <strong>{{ member.name }}</strong></p>
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label>Visit Date</label>
+          <input type="date" name="visit_date" value="{% if visit %}{{ visit.visit_date|date:'Y-m-d' }}{% endif %}" required>
+        </div>
+        <div class="form-group">
+          <label>Doctor Name</label>
+          <input type="text" name="doctor_name" value="{% if visit %}{{ visit.doctor_name }}{% endif %}" placeholder="Dr. Sharma" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Hospital / Clinic</label>
+          <input type="text" name="hospital" value="{% if visit %}{{ visit.hospital }}{% endif %}" placeholder="AIIMS, Apollo...">
+        </div>
+        <div class="form-group">
+          <label>Specialization</label>
+          <input type="text" name="specialization" value="{% if visit %}{{ visit.specialization }}{% endif %}" placeholder="Cardiologist...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Symptoms</label>
+        <textarea name="symptoms" placeholder="Describe the symptoms...">{% if visit %}{{ visit.symptoms }}{% endif %}</textarea>
+      </div>
+      <div class="form-group">
+        <label>Diagnosis</label>
+        <textarea name="diagnosis" placeholder="Doctor's diagnosis...">{% if visit %}{{ visit.diagnosis }}{% endif %}</textarea>
+      </div>
+      <div class="form-group">
+        <label>Treatment Given</label>
+        <textarea name="treatment" placeholder="Medicines, procedures...">{% if visit %}{{ visit.treatment }}{% endif %}</textarea>
+      </div>
+      <div class="form-group">
+        <label>Follow-up Date <small>(a reminder will be created automatically)</small></label>
+        <input type="date" name="follow_up_date" value="{% if visit.follow_up_date %}{{ visit.follow_up_date|date:'Y-m-d' }}{% endif %}">
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea name="notes" placeholder="Any additional notes..." rows="2">{% if visit %}{{ visit.notes }}{% endif %}</textarea>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-accent">Save Visit</button>
+        <a href="{% url 'member_profile' member.id %}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

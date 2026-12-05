@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVault — Emergency Health Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg: #070d1b;
+            --surface: #0d1729;
+            --surface2: #142040;
+            --border: rgba(255,255,255,0.08);
+            --text: #e2e8f0;
+            --muted: #8a98ad;
+            --danger: #f87171;
+            --danger-dark: #7f1d1d;
+            --accent: #00d4aa;
+            --blue: #4f8ef7;
+            --warning: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        nav {
+            height: 62px;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(13,23,41,0.95);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 9px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-back {
+            background: var(--surface2);
+            color: var(--text);
+        }
+
+        .btn-print {
+            background: var(--accent);
+            color: #06111e;
+            border: none;
+            font-weight: 700;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* EMERGENCY CARD */
+
+        .emergency-card {
+            background: var(--surface);
+            border: 2px solid var(--danger);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(248,113,113,0.12);
+        }
+
+        .emergency-header {
+            background: linear-gradient(
+                135deg,
+                #4c1218,
+                #7f1d1d
+            );
+
+            padding: 25px;
+            text-align: center;
+        }
+
+        .emergency-icon {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .emergency-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .emergency-header p {
+            color: #fecaca;
+            font-size: 0.82rem;
+        }
+
+        .patient-section {
+            padding: 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .patient-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .patient-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .relation {
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .blood-group {
+            min-width: 85px;
+            height: 85px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(248,113,113,0.12);
+            border: 2px solid var(--danger);
+
+            color: var(--danger);
+
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 25px;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .info-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .allergy-title {
+            color: var(--danger);
+        }
+
+        .condition-title {
+            color: var(--warning);
+        }
+
+        .medicine-title {
+            color: var(--accent);
+        }
+
+        .contact-title {
+            color: var(--blue);
+        }
+
+        .info-content {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 0.9rem;
+            white-space: pre-line;
+        }
+
+        .medicine {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .medicine:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .medicine:first-child {
+            padding-top: 0;
+        }
+
+        .medicine-name {
+            font-weight: 600;
+        }
+
+        .medicine-details {
+            color: var(--muted);
+            font-size: 0.76rem;
+            margin-top: 3px;
+        }
+
+        .frequency {
+            background: rgba(0,212,170,0.1);
+            color: var(--accent);
+            border: 1px solid rgba(0,212,170,0.2);
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+        }
+
+        .contact-number {
+            font-size: 1.15rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .empty {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .card-footer {
+            padding: 18px 25px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.72rem;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 650px) {
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .patient-top {
+                align-items: flex-start;
+            }
+
+            .blood-group {
+                min-width: 70px;
+                height: 70px;
+                font-size: 1.1rem;
+            }
+
+            .patient-name {
+                font-size: 1.35rem;
+            }
+
+            .nav-actions .btn-back {
+                display: none;
+            }
+
+        }
+
+        /* PRINT */
+
+        @media print {
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            nav,
+            .page-title,
+            .page-subtitle,
+            .action-bar {
+                display: none !important;
+            }
+
+            .page {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .emergency-card {
+                border: 2px solid #000;
+                box-shadow: none;
+            }
+
+            .emergency-header {
+                background: #eee !important;
+                color: #000 !important;
+            }
+
+            .emergency-header p {
+                color: #333;
+            }
+
+            .info-box {
+                border: 1px solid #aaa;
+            }
+
+            .info-content,
+            .patient-name {
+                color: #000;
+            }
+
+            .card-footer {
+                color: #444;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="{% url 'dashboard' %}" class="brand">
+        🏥 Medi<span>Vault</span>
+    </a>
+
+    <div class="nav-actions">
+
+        <a href="{% url 'member_profile' member.id %}"
+           class="btn btn-back">
+            ← Medical Profile
+        </a>
+
+        <button onclick="window.print()"
+                class="btn btn-print">
+            🖨 Print / Save PDF
+        </button>
+
+    </div>
+
+</nav>
+
+
+<div class="page">
+
+    <h1 class="page-title">
+        Emergency Health Card
+    </h1>
+
+    <p class="page-subtitle">
+        Quick-access medical information for urgent care
+    </p>
+
+
+    <div class="emergency-card">
+
+
+        <!-- HEADER -->
+
+        <div class="emergency-header">
+
+            <div class="emergency-icon">
+                🚨
+            </div>
+
+            <h2>
+                EMERGENCY HEALTH CARD
+            </h2>
+
+            <p>
+                Important medical information for emergency care
+            </p>
+
+        </div>
+
+
+        <!-- PATIENT -->
+
+        <div class="patient-section">
+
+            <div class="patient-top">
+
+                <div>
+
+                    <div class="patient-name">
+                        {{ member.name }}
+                    </div>
+
+                    <div class="relation">
+                        {{ member.get_relation_display }}
+                    </div>
+
+                </div>
+
+
+                <div class="blood-group">
+
+                    {{ member.blood_group }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="info-grid">
+
+
+            <!-- ALLERGIES -->
+
+            <div class="info-box">
+
+                <div class="info-title allergy-title">
+                    ⚠️ Allergies
+                </div>
+
+                <div class="info-content">
+
+                    {% if member.allergies %}
+                        {{ member.allergies }}
+                    {% else %}
+                        <span class="empty">
+                            No allergies recorded
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- MEDICAL CONDITIONS -->
+
+            <div class="info-box">
+
+                <div class="info-title condition-title">
+                    🩺 Medical Conditions
+                </div>
+
+                <div class="info-content">
+
+                    {% if member.chronic_conditions %}
+                        {{ member.chronic_conditions }}
+                    {% else %}
+                        <span class="empty">
+                            No medical conditions recorded
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- CURRENT MEDICINES -->
+
+            <div class="info-box full">
+
+                <div class="info-title medicine-title">
+                    💊 Current Medicines
+                </div>
+
+
+                {% if current_medicines %}
+
+                    {% for medicine in current_medicines %}
+
+                    <div class="medicine">
+
+                        <div>
+
+                            <div class="medicine-name">
+                                {{ medicine.medicine_name }}
+                            </div>
+
+                            <div class="medicine-details">
+
+                                Dosage:
+                                {{ medicine.dosage }}
+
+                                {% if medicine.timing %}
+                                    · {{ medicine.timing }}
+                                {% endif %}
+
+                                {% if medicine.purpose %}
+                                    · {{ medicine.purpose }}
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="frequency">
+                            {{ medicine.frequency }}
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty">
+                        No current medicines recorded
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- EMERGENCY CONTACT -->
+
+            <div class="info-box full">
+
+                <div class="info-title contact-title">
+                    📞 Emergency Contact
+                </div>
+
+                <div>
+
+                    {% if member.emergency_contact %}
+
+                        <div class="contact-number">
+                            {{ member.emergency_contact }}
+                        </div>
+
+                        <div class="empty">
+                            Emergency contact number
+                        </div>
+
+                    {% else %}
+
+                        <div class="empty">
+                            No emergency contact recorded
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="card-footer">
+
+            MediVault Emergency Health Card ·
+            Please verify information with the patient or healthcare provider when possible.
+
+        </div>
+
+
+    </div>
+
+
+    <div class="action-bar">
+
+        <a href="{% url 'member_profile' member.id %}"
+           class="btn btn-back">
+
+            ← Back to Profile
+
+        </a>
+
+        <button onclick="window.print()"
+                class="btn btn-print">
+
+            🖨 Print / Save as PDF
+
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
